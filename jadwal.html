@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Pelajaran - XI-8</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #000000;
+            --accent-white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glow: 0 0 25px rgba(255, 255, 255, 0.3);
+            --accent-green: #4CAF50;
+            --accent-gold: #ffd700;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-image: url('2.gif'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-color: var(--bg-dark);
+            color: var(--accent-white);
+            font-family: 'Poppins', sans-serif;
+            padding: 20px;
+        }
+
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85); z-index: -1;
+        }
+
+        /* Tombol Kembali */
+        .back-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--glass); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff; padding: 10px 20px; border-radius: 8px;
+            text-decoration: none; font-size: 0.9rem; transition: 0.3s;
+            margin-bottom: 30px; cursor: pointer;
+        }
+
+        .back-btn:hover { background: rgba(255, 255, 255, 0.15); transform: translateX(-5px); }
+
+        /* Header Title */
+        .page-title {
+            font-family: 'Cinzel', serif; font-size: 2rem; letter-spacing: 5px;
+            text-align: center; margin-bottom: 40px; color: var(--accent-green);
+            text-transform: uppercase;
+        }
+
+        /* Container Jadwal */
+        .schedule-container {
+            max-width: 900px; margin: 0 auto;
+            display: flex; flex-direction: column; gap: 20px;
+        }
+
+        /* Card Hari */
+        .day-card {
+            background: rgba(15, 15, 15, 0.7); backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px;
+            padding: 20px;
+        }
+
+        .day-title {
+            font-family: 'Cinzel', serif; font-size: 1.2rem;
+            color: var(--accent-gold); border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+            padding-bottom: 10px; margin-bottom: 15px; letter-spacing: 2px;
+        }
+
+        /* List Mata Pelajaran */
+        .subject-list { display: flex; flex-direction: column; gap: 10px; }
+
+        .subject-item {
+            background: rgba(255, 255, 255, 0.03); border-left: 4px solid var(--accent-green);
+            padding: 12px 15px; border-radius: 6px; display: flex; justify-content: space-between;
+            align-items: center; flex-wrap: wrap; gap: 10px; transition: 0.3s;
+        }
+
+        .subject-item:hover { background: rgba(255, 255, 255, 0.08); transform: translateX(5px); }
+
+        .subject-info { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        
+        /* Badge Waktu Pelajaran */
+        .time-badge {
+            background: rgba(76, 175, 80, 0.15); color: var(--accent-green);
+            padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 600;
+            letter-spacing: 1px; white-space: nowrap; border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        .subject-name { font-weight: 600; font-size: 1rem; color: #fff; }
+        .teacher-name { font-size: 0.85rem; color: #aaa; text-align: right; }
+
+        /* Desain Khusus Jam Istirahat */
+        .rest-item {
+            background: rgba(255, 215, 0, 0.05); border-left: 4px solid var(--accent-gold);
+            justify-content: center; text-align: center; padding: 10px;
+        }
+        .rest-item .subject-name { color: var(--accent-gold); font-size: 0.9rem; letter-spacing: 2px; }
+
+        @media (max-width: 600px) {
+            .subject-item { flex-direction: column; align-items: flex-start; }
+            .teacher-name { text-align: left; margin-top: 5px; }
+            .page-title { font-size: 1.5rem; }
+            .rest-item { align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="overlay"></div>
+
+    <div style="max-width: 900px; margin: 0 auto;">
+        <a href="index.html" class="back-btn">⬅ Kembali ke Beranda</a>
+        
+        <h1 class="page-title">Jadwal Kelas XI-8</h1>
+
+        <div class="schedule-container">
+            
+            <div class="day-card">
+                <h2 class="day-title">Senin</h2>
+                <div class="subject-list">
+                    <div class="subject-item">
+                        <div class="subject-info">
+                            <span class="time-badge">07.45 - 08.30</span>
+                            <span class="subject-name">Jam Kosong / Upacara</span>
+                        </div>
+                        <span class="teacher-name">👨‍🏫 -</span>
+                    </div>
+                    <div class="subject-item">
+                        <div class="subject-info">
+                            <span class="time-badge">08.30 - 10.00</span>
+                            <span class="subject-name">B. Inggris TL</span>
+                        </div>
+                        <span class="teacher-name">👩‍🏫 Mahrita, S.Pd</span>
+                    </div>
+                    <div class="subject-item rest-item">
+                        <span class="subject-name">☕ ISTIRAHAT 1 (10.00 - 10.20)</span>
+                    </div>
+                    <div class="subject-item">
+                        <div class="subject-info">
+                            <span class="time-badge">10.20 - 11.40</span>
+                            <span class="subject-name">Geografi</span>
+                        </div>
+                        <span class="teacher-name">👩‍🏫 Dr. Sarifah Triana, M.Pd</span>
+                    </div>
+                    <div class="subject-item">
+                        <div class="subject-info">
+                            <span class="time-badge">11.40 - 13.00</span>
+                            <span class="subject-name">Ekonomi</span>
+                        </div>
+                        <span class="teacher-name">👩‍🏫 Dra. Susiati</span>
+                    </div>
+                    <div class="subject-item rest-item">
+                        <span class="subject-name">🕌 ISTIRAHAT 2 (13.00 - 13.30)</span>
+                    </div>
+                    <div class="subject-item">
+                        <div class="subject-info">
+                            <span class="time-badge">13.30 - 14.10</span>
+                            <span class="subject-name">Ekonomi</span>
+                        </div>
+                        <span class="teacher-name">👩‍🏫 Dra. Susiati</span>
+                    </div>
+                    <div class="subject-item">
+                        <div class="subject-info">
+                            <span class="time-badge">14.10 - 16.10</span>
+                            <span class="subject-name">B. Indonesia</span>
+                        </div>
+                        <span class="teacher-name">👩‍🏫 Aulia Husnul Khatimah, S.Pd</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card">
+                <h2 class="day-title">Selasa</h2>
+                <div class="subject-list">
+                    <div class="subject-item">
+                        <div class="subject-info">
+                            <span class="time-badge">07.45 - 09.15</span>
+                            <span class="subject-name">PJOK</span>
+                        </div>
+                        <span class="teacher-name">👨‍🏫 Taufik Hidayat, S.Pd</span>
+                    </div>
+                    <div class="subject-item">
+                        <div class="subject-info">
+                            <span class="time-badge">09.15 - 10.00</span>
+                            <span class="subject-name">Sosiologi</span>
+                        </div>
+                        <span class="teacher-name">👩‍🏫 Habibah Nisa Adah, S.Pd</span>
+                    </div>
+                    <div class="subject-item rest-item">
+                        <span class="subject-name">☕ ISTIRAHAT 1 (10.00 - 10.20)</span>
+                    </div>
+                    <div class="subject-item">
+                        <div class="subject-info">
+                            <span class="time-badge">10.20 - 11.40</span>
+                            <span class="subject-name">Sosiologi</span>
+                        </div>
+                        <span class="teacher-name">👩‍🏫 Habibah Nisa Adah, S.Pd</span>
+                    </div>
+                    <div class="subject-item">
+                        <div class="subject-info">
+                            <span class="time-badge">11.40 - 13.00</span>
+                            <span class="subject-name">B. Inggris</span>
+                        </div>
+                        <span class="teacher-name">👨‍🏫 Samsuri, S.Pd</span>
+                    </div>
+                    <div class="subject-item rest-item">
+                        <span class="subject-name">🕌 ISTIRAHAT 2 (13.00 - 13.30)</span>
+                    </div>
+                    <div class="subject-item">
+                        <div class="subject-info">
+                            <span class="time-badge">13.30 - 14.10</span>
+                            <span class="subject-name">B. Inggris</span>
+                        </div>
+                        <span class="teacher-name">👨‍🏫 Samsuri, S.Pd</span>
+                    </div>
+                    <div class="subject-item">
+                        <div class="subject-info">
+                            <span class="time-badge">14.10 - 16.10</span>
+                            <span class="subject-name">Matematika</span>
+                        </div>
+                        <span class="teacher-name">👩‍🏫 Misbahiyyah, M.Pd</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card">
+                <h2 class="day-title">Rabu</h2>
+                <div class="subject-list">
+                    <div class="subject-item">
+                        <div class="subject-info">
+                            <span class="time-badge">07.45 - 09.15</span>
+                            <span class="subject-name">Seni Budaya</span>
+                        </div>
+                        <span class="teacher-name">👨‍🏫 Rhony Arifin, S.Pd</span>
+                    </div>
+                    <div class="subject-item">
+                        <div class="subject-info">
+                            <span class="time-badge">09.15 - 10.00</span>
+                            <span class="subject-name">Pendidikan Agama Islam</span>
+                        </div>
+                        <span class="teacher-name">👩‍🏫 Lainah, S.Pd</span>
+                    </div>
+                    <div class="subject-item rest-item">
+                        <span class="subject-name">☕ ISTIRAHAT 1 (10.00 - 10.20)</span>
+                    </div>
+                    <div class="subject-item">
+                        <div class="subject-info">
+                            <span class="time-badge">10.20 - 11.00</span>
+                            <span class="subject-name">Pendidikan Agama Islam</span>
+                        </div>
+                        <span class="teacher-name">👩‍🏫 Lainah, S.Pd</span>
+                    </div>
+                    <div class="subject-item">
+                        <div class="subject-info">
+                            <span class="time-badge">11.00 - 12.20</span>
+                            <span class="subject-name">Muatan Lokal</span>
+                        </div>
+                        <span class="teacher-name">👩‍🏫 Weisa Oktaviyanti, S.Pd</span>
+                    </div>
+                    <div class="subject-item">
+                        <div class="subject-info">
+                            <span class="time-badge">12.20 - 13.00</span>
+                            <span class="subject-name">Sosiologi</span>
+                        </div>
+                        <span class="teacher-name">👩‍🏫 Habibah Nisa Adah, S.Pd</span>
+                    </div>
+                    <div class="subject-item rest-item">
+                        <span class="subject-name">🕌 ISTIRAHAT 2 (13.00 - 13.30)</span>
+                    </div>
+                    <div class="subject-item">
+                        <div class="subject-info">
+                            <span class="time-badge">13.30 - 14.10</span>
+                            <span class="subject-name">Sosiologi</span>
+                        </div>
+                        <span class="teacher-name">👩‍🏫 Habibah Nisa Adah, S.Pd</span>
+                    </div>
+                    <div class="subject-item">
+                        <div class="subject-info">
+                            <span class="time-badge">14.10 - 16.10</span>
+                            <span class="subject-name">Geografi</span>
+                        </div>
+                        <span class="teacher-name">👩‍🏫 Dr. Sarifah Triana, M.Pd</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card">
+                <h2 class="day-title">Kamis</h2>
+                <div class="subject-list">
+                    <div class="subject-item">
+                        <div class="subject-info">
+                            <span class="time-badge">07.45 - 09.15</span>
+                            <span class="subject-name">Pend. Kewarganegaraan</span>
+                        </div>
+                        <span class="teacher-name">👨‍🏫 Faisah Aslami, S.Pd</span>
+                    </div>
+                    <div class="subject-item">
+                        <div class="subject-info">
+                            <span class="time-badge">09.15 - 10.00</span>
+                            <span class="subject-name">Sejarah</span>
+                        </div>
+                        <span class="teacher-name">👩‍🏫 Wenny Handayani, S.Pd</span>
+                    </div>
+                    <div class="subject-item rest-item">
+                        <span class="subject-name">☕ ISTIRAHAT 1 (10.00 - 10.20)</span>
+                    </div>
+                    <div class="subject-item">
+                        <div class="subject-info">
+                            <span class="time-badge">10.20 - 11.00</span>
+                            <span class="subject-name">Sejarah</span>
+                        </div>
+                        <span class="teacher-name">👩‍🏫 Wenny Handayani, S.Pd</span>
+                    </div>
+                    <div class="subject-item">
+                        <div class="subject-info">
+                            <span class="time-badge">11.00 - 12.20</span>
+                            <span class="subject-name">Ekonomi</span>
+                        </div>
+                        <span class="teacher-name">👩‍🏫 Dra. Susiati</span>
+                    </div>
+                    <div class="subject-item">
+                        <div class="subject-info">
+                            <span class="time-badge">12.20 - 13.00</span>
+                            <span class="subject-name">B. Inggris TL</span>
+                        </div>
+                        <span class="teacher-name">👩‍🏫 Malvita, S.Pd</span>
+                    </div>
+                    <div class="subject-item rest-item">
+                        <span class="subject-name">🕌 ISTIRAHAT 2 (13.00 - 13.30)</span>
+                    </div>
+                    <div class="subject-item">
+                        <div class="subject-info">
+                            <span class="time-badge">13.30 - 14.10</span>
+                            <span class="subject-name">B. Inggris TL</span>
+                        </div>
+                        <span class="teacher-name">👩‍🏫 Malvita, S.Pd</span>
+                    </div>
+                    <div class="subject-item">
+                        <div class="subject-info">
+                            <span class="time-badge">14.10 - 15.30</span>
+                            <span class="subject-name">Prakarya</span>
+                        </div>
+                        <span class="teacher-name">👩‍🏫 Sri Suhartini, S.Pd</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card">
+                <h2 class="day-title">Jumat</h2>
+                <div class="subject-list">
+                    <div class="subject-item">
+                        <div class="subject-info">
+                            <span class="time-badge">07.45 - 08.30</span>
+                            <span class="subject-name">Jumat STS</span>
+                        </div>
+                        <span class="teacher-name">👩‍🏫 Eka Susanti, S.Pd</span>
+                    </div>
+                    <div class="subject-item">
+                        <div class="subject-info">
+                            <span class="time-badge">08.30 - 10.00</span>
+                            <span class="subject-name">Kokurikuler</span>
+                        </div>
+                        <span class="teacher-name">👨‍🏫 Guru Wali</span>
+                    </div>
+                    <div class="subject-item rest-item">
+                        <span class="subject-name">☕ ISTIRAHAT 1 (10.00 - 10.20)</span>
+                    </div>
+                    <div class="subject-item">
+                        <div class="subject-info">
+                            <span class="time-badge">10.20 - 11.40</span>
+                            <span class="subject-name">Kokurikuler</span>
+                        </div>
+                        <span class="teacher-name">👨‍🏫 Guru Wali</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
